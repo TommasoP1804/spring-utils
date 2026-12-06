@@ -9,17 +9,17 @@ import io.freefair.gradle.plugins.aspectj.AspectjCompile
 import org.jetbrains.kotlin.gradle.tasks.KotlinCompile
 
 group = "dev.tommasop1804"
-version = "5.2.1"
+version = "5.3.0"
 // Spring-Utils
 // Tommaso Pastorelli
-// Last update: Tommaso Pastorelli | 20260925T161247Z
+// Last update: Tommaso Pastorelli | 20261206T144417Z
 
 
 plugins {
-    id("org.jetbrains.kotlin.jvm") version "2.4.20"
-    id("org.jetbrains.kotlin.plugin.spring") version "2.4.20"
-    id("org.jetbrains.kotlin.plugin.jpa") version "2.4.20"
-    id("org.springframework.boot") version "4.1.1"
+    id("org.jetbrains.kotlin.jvm") version "2.5.0"
+    id("org.jetbrains.kotlin.plugin.spring") version "2.5.0"
+    id("org.jetbrains.kotlin.plugin.jpa") version "2.5.0"
+    id("org.springframework.boot") version "4.2.0"
     id("io.spring.dependency-management") version "1.1.7"
     id("io.freefair.lombok") version "9.1.0"
     id("io.freefair.aspectj.post-compile-weaving") version "9.1.0"
@@ -36,7 +36,7 @@ repositories {
 dependencies {
     // Spring Boot starter dependency
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-reactor")
-    implementation("com.fasterxml.jackson.core:jackson-databind:2.16.1")
+    implementation("com.fasterxml.jackson.core:jackson-databind:2.22.4")
     implementation("com.fasterxml.jackson.datatype:jackson-datatype-jsr310:2.17.2")
     implementation("org.springframework.boot:spring-boot-starter")
     implementation("org.jetbrains.kotlin:kotlin-reflect")
@@ -63,24 +63,24 @@ dependencies {
     implementation("org.aspectj:aspectjweaver:1.9.24")
     implementation("org.slf4j:slf4j-api:2.0.13")
     implementation("org.slf4j:jul-to-slf4j:2.0.13")
-    aspect("dev.tommasop1804:kotlin-utils:6.2.0")
-    api("dev.tommasop1804:kotlin-utils:6.2.0")
+    aspect("dev.tommasop1804:kotlin-utils:7.0.0")
+    api("dev.tommasop1804:kotlin-utils:7.0.0")
 
     implementation("io.rest-assured:rest-assured:5.5.0")
     implementation("io.rest-assured:kotlin-extensions:5.5.0")
     implementation("io.rest-assured:json-path:5.5.0")
-
-    implementation("org.keycloak:keycloak-admin-client:26.0.8")
 }
 
 kotlin {
+    jvmToolchain(21)
     compilerOptions {
         freeCompilerArgs.addAll(
-            "-Xjsr305=strict",
             "-Xcollection-literals",
-            "-Xallow-returns-result-of",
             "-Xreturn-value-checker=check",
-            "-Xname-based-destructuring=complete"
+            "-Xexplicit-context-arguments",
+            "-Xcompanion-blocks-and-extensions",
+            "-Xstrict-equality-for-structural-classes",
+            "-Xfull-value-classes"
         )
     }
 }
@@ -88,16 +88,6 @@ kotlin {
 java {
     sourceCompatibility = JavaVersion.VERSION_21
     targetCompatibility = JavaVersion.VERSION_21
-}
-
-kotlin {
-    jvmToolchain(21)
-    compilerOptions {
-        freeCompilerArgs.add("-Xcollection-literals")
-        freeCompilerArgs.add("-Xallow-returns-result-of")
-        freeCompilerArgs.add("-Xreturn-value-checker=check")
-        freeCompilerArgs.add("-Xname-based-destructuring=complete")
-    }
 }
 
 tasks.withType<Test> {
